@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Magic Key Generator</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,Arial;background:#0B3C5D;margin:0;display:flex;justify-content:center;align-items:center;height:100vh}
+.card{background:#fff;border-radius:16px;padding:24px;max-width:430px;width:92%;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+h2{text-align:center;color:#0B3C5D}
+input,button{width:100%;padding:12px;margin-top:10px;border-radius:8px;font-size:16px}
+input{border:1px solid #ccc}
+button{background:#1E88E5;color:#fff;border:none;font-weight:bold}
+#out{margin-top:18px;background:#eef7ff;padding:12px;border-radius:8px;font-family:monospace;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Photo Magic Key Generator</h2>
+<input id="pc" placeholder="Enter PC ID">
+<button onclick="gen()">Generate Key</button>
+<div id="out"></div>
+</div>
+<script>
+const SECRET="WIZTECH_IMAGE_MAGIC_3.0";
+async function gen(){
+ const pc=document.getElementById("pc").value.trim();
+ if(!pc){alert("Enter PC ID");return;}
+ const data=new TextEncoder().encode(pc+SECRET);
+ const hash=await crypto.subtle.digest("SHA-256",data);
+ const hex=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("");
+ document.getElementById("out").textContent=hex.substring(0,25);
+}
+</script>
+</body>
+</html>
